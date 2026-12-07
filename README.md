@@ -21,6 +21,8 @@ Off the clock I'm usually still at it, just at home: logging every plane my ante
 
 #### [strata](https://github.com/D1srupt3d/strata)
 
+<a href="https://github.com/D1srupt3d/strata"><img src="assets/strata-demo.svg" width="100%" alt="strata refusing to overwrite a locally edited .zshrc, keeping the edit with strata add, then applying cleanly"></a>
+
 Layered dotfiles manager for macOS, Linux and Windows.
 
 I wanted my dotfiles repo to look like my home directory, not a template language. So strata stacks plain folders (`work/` on top of `base/`), remembers what it last wrote so it never overwrites your local edits, and is tested on all three operating systems with the race detector and govulncheck. Releases are SSH-signed, and the installer checks before anything lands.
@@ -32,11 +34,13 @@ I wanted my dotfiles repo to look like my home directory, not a template languag
 
 #### [skyledger](https://github.com/D1srupt3d/skyledger)
 
+<a href="https://github.com/D1srupt3d/skyledger"><img src="assets/skyledger-dashboard.png" width="100%" alt="skyledger's Grafana history dashboard: a flight log and a flights-per-hour heatmap for the last 7 days"></a>
+
 Long-term memory for an ADS-B aircraft receiver.
 
 My receiver hears every plane in range, then forgets most of it. skyledger decodes its binary history and live feed into TimescaleDB with exactly-once imports, and turns it into flights, range and signal health. CI runs integration tests against a real database with an 80% coverage gate and installs the Helm chart into a throwaway kind cluster.
 
-<sub>Go · TimescaleDB · Grafana · Helm · amd64 + arm64</sub>
+<sub>Go · TimescaleDB · Grafana · Helm · amd64 + arm64 · dashboard shows the built-in demo</sub>
 
 </td>
 </tr>
