@@ -44,7 +44,7 @@ def test_no_scripts_and_reduced_motion_respected(built):
 
 def test_no_em_or_en_dashes(built):
     for name, content in built.items():
-        assert "—" not in content and "–" not in content, name
+        assert "\N{EM DASH}" not in content and "\N{EN DASH}" not in content, name
 
 
 def test_every_line_appears_inside_its_loop_and_stays_until_it_ends(built):
