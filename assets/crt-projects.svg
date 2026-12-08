@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="74" viewBox="0 0 1000 74" role="img" aria-label="ls ~/projects: strata, skyledger, strata-dots, dotfiles-arch">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; white-space: pre; }
+    .flicker { animation: flicker 4s ease-in-out infinite; }
+    .cur { fill: #ffb000; animation: blink 1.1s steps(1) infinite; }
+    .live { animation: blink 2.2s steps(1) infinite; }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.97; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .flicker, .cur, .live, .glitch, .glitch-a, .glitch-b, .pulse, .crt-on { animation: none !important; }
+      .l { opacity: 1 !important; }
+      .typed { clip-path: none !important; }
+    }
+  </style>
+  <defs>
+    <rect width="0" height="0"><animate id="loop" attributeName="x" values="0;0" begin="0s;loop.end" dur="10s"/></rect>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffb000" fill-opacity="0.05"/>
+    </pattern>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+    <filter id="glow" x="-5%" y="-30%" width="110%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+      <feComponentTransfer in="b" result="soft"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="1000" height="74" rx="14"/></clipPath>
+    <clipPath id="type1"><rect x="22" y="12" height="24" width="268"><animate attributeName="width" values="144;268" begin="loop.begin+0.3s" dur="0.46s" fill="freeze"/></rect></clipPath>
+  </defs>
+  <g class="flicker">
+<rect x="0.5" y="0.5" width="999" height="73" rx="14" fill="#0a0805" stroke="#3a2a10"/>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+0.3s" dur="9.70s"/><text class="typed" clip-path="url(#type1)" x="22" y="30" font-size="14"><tspan fill="#ffb000">d1srupt3d</tspan><tspan fill="#a36d00"> main</tspan><tspan fill="#ffb000"> ❯ </tspan><tspan fill="#e4e4e7">ls ~/projects</tspan></text></g>
+<g filter="url(#glow)"><g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+1.0s" dur="9.00s"/><text x="22" y="56" font-size="14"><tspan fill="#ffb000">strata/</tspan><tspan fill="#e4e4e7">   </tspan><tspan fill="#ffb000">skyledger/</tspan><tspan fill="#e4e4e7">   </tspan><tspan fill="#ffb000">strata-dots/</tspan><tspan fill="#e4e4e7">   </tspan><tspan fill="#ffb000">dotfiles-arch/</tspan><tspan fill="#e4e4e7">   </tspan></text></g></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+1.1s" dur="8.90s"/><rect class="cur" x="486.74999999999994" y="43" width="8" height="16" rx="1"/></g>
+  <rect width="1000" height="74" fill="url(#scan)" pointer-events="none" clip-path="url(#frame)"/><rect width="1000" height="74" fill="url(#vig)" pointer-events="none" clip-path="url(#frame)"/>
+  </g>
+</svg>
