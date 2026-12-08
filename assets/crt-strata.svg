@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="540" height="412" viewBox="0 0 540 412" role="img" aria-label="strata demo: apply refuses to overwrite a locally edited .zshrc, strata add keeps the edit, then apply finishes cleanly.">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; white-space: pre; }
+    .flicker { animation: flicker 4s ease-in-out infinite; }
+    .cur { fill: #ffb000; animation: blink 1.1s steps(1) infinite; }
+    .live { animation: blink 2.2s steps(1) infinite; }
+    @keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.97; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .flicker, .cur, .live, .glitch, .glitch-a, .glitch-b, .pulse, .crt-on { animation: none !important; }
+      .l { opacity: 1 !important; }
+      .typed { clip-path: none !important; }
+    }
+  </style>
+  <defs>
+    <rect width="0" height="0"><animate id="loop" attributeName="x" values="0;0" begin="0s;loop.end" dur="17s"/></rect>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffb000" fill-opacity="0.05"/>
+    </pattern>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.35"/>
+    </radialGradient>
+    <filter id="glow" x="-5%" y="-30%" width="110%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+      <feComponentTransfer in="b" result="soft"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="540" height="412" rx="14"/></clipPath>
+    <clipPath id="type1"><rect x="20" y="67" height="23" width="132"><animate attributeName="width" values="16;132" begin="loop.begin+1.0s" dur="0.46s" fill="freeze"/></rect></clipPath><clipPath id="type2"><rect x="20" y="133" height="23" width="124"><animate attributeName="width" values="16;124" begin="loop.begin+3.0s" dur="0.42s" fill="freeze"/></rect></clipPath><clipPath id="type3"><rect x="20" y="243" height="23" width="163"><animate attributeName="width" values="16;163" begin="loop.begin+6.0s" dur="0.60s" fill="freeze"/></rect></clipPath><clipPath id="type4"><rect x="20" y="287" height="23" width="124"><animate attributeName="width" values="16;124" begin="loop.begin+8.0s" dur="0.42s" fill="freeze"/></rect></clipPath><clipPath id="type5"><rect x="20" y="331" height="23" width="132"><animate attributeName="width" values="16;132" begin="loop.begin+10.0s" dur="0.46s" fill="freeze"/></rect></clipPath>
+  </defs>
+  <g class="flicker">
+<rect x="0.5" y="0.5" width="539" height="411" rx="10" fill="#050402" stroke="#3a2a10"/><path d="M0.5 30.5 H539.5" stroke="#3a2a10"/><circle cx="18.5" cy="15.5" r="5" fill="#ff5f57"/><circle cx="34.5" cy="15.5" r="5" fill="#febc2e"/><circle cx="50.5" cy="15.5" r="5" fill="#28c840"/><text x="68.5" y="19.5" font-size="11.5" fill="#71717a">zsh - ~/dotfiles</text>
+<g filter="url(#glow)">
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+0.3s" dur="16.70s"/><text x="20" y="62" font-size="13"><tspan fill="#71717a"># ~/.zshrc was edited here, and the repo changed it too</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+1.0s" dur="16.00s"/><text class="typed" clip-path="url(#type1)" x="20" y="84" font-size="13"><tspan fill="#ffb000">❯ </tspan><tspan fill="#e4e4e7">strata status</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+1.9s" dur="15.10s"/><text x="20" y="106" font-size="13"><tspan fill="#ffb000">update  </tspan><tspan fill="#e4e4e7">  .config/shell/aliases.sh</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+1.9s" dur="15.10s"/><text x="20" y="128" font-size="13"><tspan fill="#ff5f2e">conflict</tspan><tspan fill="#e4e4e7">  .zshrc</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+3.0s" dur="14.00s"/><text class="typed" clip-path="url(#type2)" x="20" y="150" font-size="13"><tspan fill="#ffb000">❯ </tspan><tspan fill="#e4e4e7">strata apply</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+3.9s" dur="13.10s"/><text x="20" y="172" font-size="13"><tspan fill="#ff5f2e">error:</tspan><tspan fill="#e4e4e7"> refusing to overwrite local changes:</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+3.9s" dur="13.10s"/><text x="20" y="194" font-size="13"><tspan fill="#e4e4e7">  </tspan><tspan fill="#ff5f2e">conflict</tspan><tspan fill="#e4e4e7">  .zshrc</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+3.9s" dur="13.10s"/><text x="20" y="216" font-size="13"><tspan fill="#71717a">keep your version with 'strata add &lt;file&gt;', or</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+3.9s" dur="13.10s"/><text x="20" y="238" font-size="13"><tspan fill="#71717a">overwrite with 'strata apply --force'</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+6.0s" dur="11.00s"/><text class="typed" clip-path="url(#type3)" x="20" y="260" font-size="13"><tspan fill="#ffb000">❯ </tspan><tspan fill="#e4e4e7">strata add .zshrc</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+6.9s" dur="10.10s"/><text x="20" y="282" font-size="13"><tspan fill="#ffd27a">added</tspan><tspan fill="#e4e4e7"> .zshrc → base/.zshrc</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+8.0s" dur="9.00s"/><text class="typed" clip-path="url(#type4)" x="20" y="304" font-size="13"><tspan fill="#ffb000">❯ </tspan><tspan fill="#e4e4e7">strata apply</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+8.9s" dur="8.10s"/><text x="20" y="326" font-size="13"><tspan fill="#ffd27a">wrote</tspan><tspan fill="#e4e4e7"> .config/shell/aliases.sh</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+10.0s" dur="7.00s"/><text class="typed" clip-path="url(#type5)" x="20" y="348" font-size="13"><tspan fill="#ffb000">❯ </tspan><tspan fill="#e4e4e7">strata status</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+10.9s" dur="6.10s"/><text x="20" y="370" font-size="13"><tspan fill="#ffd27a">clean:</tspan><tspan fill="#e4e4e7"> 7 files up to date</tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+11.8s" dur="5.20s"/><text x="20" y="392" font-size="13"><tspan fill="#ffb000">❯ </tspan></text></g>
+<g class="l" opacity="0"><set attributeName="opacity" to="1" begin="loop.begin+11.8s" dur="5.20s"/><rect class="cur" x="35.7" y="380" width="8" height="15" rx="1"/></g>
+</g>
+  <rect width="540" height="412" fill="url(#scan)" pointer-events="none" clip-path="url(#frame)"/><rect width="540" height="412" fill="url(#vig)" pointer-events="none" clip-path="url(#frame)"/>
+  </g>
+</svg>
