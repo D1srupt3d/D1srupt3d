@@ -1,4 +1,4 @@
-<a href="https://d1srupt3d.dev"><img src="assets/crt-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. A terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
+<a href="https://d1srupt3d.dev"><img src="assets/astra-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. Beside an amber ringed planet, a terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
 
 Hey, I'm D1srupt3d 👋
 
@@ -47,7 +47,9 @@ My receiver hears every plane in range, then forgets most of it. skyledger decod
 
 A private, production-style platform: Proxmox and OPNsense underneath, three Kubernetes clusters on top, all of it in one repository. Is it overkill for my photos and a Minecraft server? Absolutely. It's also where I learn things properly, by running them for real.
 
-<img src="assets/crt-homelab.svg" width="100%" alt="Homelab rules: deploys only from a GPG-signed commit; secrets only in 1Password; default-deny network with per-app Cilium policies; backup tiers set in OpenTofu. Clusters: cygnus (K3s, apps), lyra (Talos + Omni, five self-healing nodes), vega (management). Plan: moving workloads onto lyra, restore drills, learning Rust.">
+I'm moving apps from **Cygnus** (K3s) to **Lyra** (five Talos nodes). **Vega** runs Omni and Argo CD separately, so I can rebuild an app cluster without taking its management tools down with it. In the night sky, Vega is the brightest star in Lyra. In my rack, it gets a cluster of its own.
+
+<img src="assets/astra-homelab.svg" width="100%" alt="A star chart of Cygnus, Lyra and Vega beside the homelab terminal. Deploys require a GPG-signed commit. Secrets come from 1Password. Cilium blocks traffic by default, and OpenTofu sets backup tiers. Next up: restore drills and learning Rust.">
 
 <sub>Proxmox · OPNsense · TrueNAS · OpenTofu · Ansible · Packer · K3s · Talos · Omni · Argo CD · Cilium · External Secrets · CloudNativePG · Prometheus · Grafana · Loki</sub>
 

@@ -27,7 +27,13 @@ def test_committed_assets_match_the_generator(built):
 
 
 def test_every_svg_is_well_formed_with_alt_text(built):
-    assert set(built) == {"crt-hero.svg", "crt-projects.svg", "crt-strata.svg", "crt-homelab.svg", "crt-statusbar.svg"}
+    assert set(built) == {
+        "astra-hero.svg",
+        "crt-projects.svg",
+        "crt-strata.svg",
+        "astra-homelab.svg",
+        "crt-statusbar.svg",
+    }
     for name, content in built.items():
         root = ET.fromstring(content)
         assert root.tag == f"{SVG_NS}svg", name
@@ -98,11 +104,31 @@ def test_text_is_escaped():
 
 
 def test_hero_has_the_chip_boot_log_and_current_services(built):
-    hero = built["crt-hero.svg"]
+    hero = built["astra-hero.svg"]
     assert "> ENGINEER --all-of-it" in "".join(ET.fromstring(hero).itertext())
     for service in ("opnsense", "step-ca", "pocket-id", "argocd", "cilium"):
         assert f"{service}.service" in hero
     assert "authentik" not in hero, "Authentik was retired for Pocket ID"
+
+
+def test_chart_leaves_room_for_every_homelab_line(built):
+    root = ET.fromstring(built["astra-homelab.svg"])
+    chart = next(g for g in root.iter(f"{SVG_NS}g") if "CLUSTER MAP" in "".join(g.itertext()) and g.get("transform"))
+    left = int(re.search(r"translate\((\d+)", chart.get("transform")).group(1))
+    labels = {node.text for node in chart.iter(f"{SVG_NS}text")}
+    assert {"cygnus", "lyra", "vega"} <= labels
+    for node in root.iter(f"{SVG_NS}text"):
+        if node.get("font-size") == "14":
+            end = int(node.get("x")) + len("".join(node.itertext())) * make_crt.CW14
+            assert end + 12 < left
+
+
+def test_astra_artwork_references_resolve(built):
+    for name in ("astra-hero.svg", "astra-homelab.svg"):
+        root = ET.fromstring(built[name])
+        ids = [node.get("id") for node in root.iter() if node.get("id")]
+        assert len(ids) == len(set(ids))
+        assert set(re.findall(r"url\(#([^)]+)\)", built[name])) <= set(ids)
 
 
 def test_strata_session_keeps_the_real_order_of_events(built):
@@ -124,7 +150,7 @@ def test_main_writes_every_file(tmp_path, built, monkeypatch, capsys):
     assert make_crt.main([str(tmp_path / "out")]) == 0
     for name, content in built.items():
         assert (tmp_path / "out" / name).read_text(encoding="utf-8") == content
-    assert "wrote crt-hero.svg" in capsys.readouterr().out
+    assert "wrote astra-hero.svg" in capsys.readouterr().out
 
     monkeypatch.setattr(sys, "argv", ["make_crt.py", str(tmp_path / "from-argv")])
     assert make_crt.main() == 0

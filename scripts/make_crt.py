@@ -1,7 +1,7 @@
 """Generate the amber-CRT README visuals, matching d1srupt3d.dev.
 
 Usage: python3 scripts/make_crt.py [assets_dir]   (defaults to the repo's assets/)
-Writes crt-hero.svg, crt-projects.svg, crt-strata.svg, crt-homelab.svg, crt-statusbar.svg.
+Writes astra-hero.svg, crt-projects.svg, crt-strata.svg, astra-homelab.svg, crt-statusbar.svg.
 Everything animates with CSS + SMIL only, because GitHub strips scripts from README images.
 
 Gotcha: browsers cache README images by URL, so when an image changes visibly in a way
@@ -156,6 +156,56 @@ def network(seed=7, count=40):
     return nodes, edges
 
 
+def starfield(w, h, count):
+    """Stable positions keep the SVG diff clean between builds."""
+    rng = random.Random(73)
+    stars = []
+    for _ in range(count):
+        x, y = rng.randrange(w), rng.randrange(h)
+        stars.append(
+            f'<circle cx="{x}" cy="{y}" r="{rng.choice((0.6, 0.9, 1.2))}" '
+            f'fill="{OK_BRIGHT}" opacity="{rng.uniform(0.15, 0.65):.2f}"/>'
+        )
+    return "\n".join(stars)
+
+
+def planet():
+    """Split the rings at the equator so the back arcs disappear behind the globe."""
+    rings = []
+    for sweep in (1, 0):
+        rings.append(
+            "".join(
+                f'<path d="M-{r} 0A{r} {r // 5} 0 0 {sweep} {r} 0" fill="none" '
+                f'stroke="{color}" stroke-width="{weight}"/>'
+                for r, color, weight in [(79, HOT, 2), (85, OK_BRIGHT, 4), (91, AMBER, 1)]
+            )
+        )
+    return f"""<g transform="translate(534 110)">
+    <defs>
+      <radialGradient id="halo">
+        <stop stop-color="{AMBER}" stop-opacity=".38"/><stop offset="1" stop-color="{HOT}" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="globe" cx=".25" cy=".15" r=".85">
+        <stop stop-color="#fff1b0"/><stop offset=".46" stop-color="{AMBER}"/>
+        <stop offset=".75" stop-color="#ad4104"/><stop offset="1" stop-color="#210d02"/>
+      </radialGradient>
+      <clipPath id="sphere"><circle r="51"/></clipPath>
+    </defs>
+    <circle r="114" fill="url(#halo)"/>
+    <g transform="rotate(-24)">
+      {rings[0]}
+      <circle r="51" fill="url(#globe)" stroke="{AMBER}"/>
+      <g clip-path="url(#sphere)" fill="none">
+        <path d="M-60 -40Q0 -8 60 -40M-60 -18Q0 14 60 -18M-60 22Q0 54 60 22" stroke="#6e2802" stroke-width="6" opacity=".35"/>
+        <path d="M-60 -34Q0 -2 60 -34M-60 -10Q0 22 60 -10" stroke="#fff5c5" stroke-width="2" opacity=".55"/>
+      </g>
+      {rings[1]}
+    </g>
+    <path class="pulse" d="M-61 -57v16m-8 -8h16M61 33v12m-6 -6h12" stroke="{OK_BRIGHT}" stroke-width="2"/>
+    <circle cx="85" cy="-63" r="4" fill="{OK_BRIGHT}"/>
+    </g>"""
+
+
 # ---------------------------------------------------------------- hero
 def hero():
     W, H, LOOP = 1200, 440, 14
@@ -251,7 +301,9 @@ def hero():
     body = "\n".join(
         [
             f'<g clip-path="url(#frame)"><rect width="{W}" height="{H}" fill="{BG}"/>',
+            starfield(W, by, 370),
             *net,
+            planet(),
             "</g>",
             f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{BORDER}"/>',
             *left,
@@ -260,10 +312,10 @@ def hero():
         ]
     )
     label = (
-        "D1srupt3d: Infrastructure, written like software. A terminal boots the homelab: "
+        "D1srupt3d: Infrastructure, written like software. Beside an amber ringed planet, a terminal boots the homelab: "
         "opnsense, step-ca, pocket-id, argocd and cilium services start OK."
     )
-    return svg(W, H, label, body, LOOP, extra_css, "".join(tl.clips))
+    return svg(W, H, label, body, LOOP, extra_css.strip(), "".join(tl.clips))
 
 
 # ---------------------------------------------------------------- section header
@@ -329,7 +381,7 @@ HOMELAB_BLOCKS = [
         0.4,
         [
             ("deploys", "only from a GPG-signed approval commit; Argo CD and Semaphore fail closed"),
-            ("secrets", "1Password only, delivered at runtime by External Secrets; gitleaks on every commit"),
+            ("secrets", "1Password only; External Secrets at runtime; gitleaks on every commit"),
             ("network", "default deny, with an explicit Cilium policy for every app"),
             ("backups", "each guest's tier is a tag in OpenTofu; restore drills in progress"),
         ],
@@ -352,6 +404,33 @@ HOMELAB_BLOCKS = [
         ],
     ),
 ]
+
+
+def sky_chart():
+    """Schematic of the Northern Cross and Lyra, with Vega at Lyra's tip."""
+    return f"""<g transform="translate(776 58)">
+    <rect width="202" height="255" rx="9" fill="{BG}" stroke="{BORDER}"/>
+    {starfield(202, 255, 125)}
+    <g fill="none" stroke="{BORDER}">
+      <circle cx="101" cy="125" r="89"/><circle cx="101" cy="125" r="57"/>
+      <path d="M101 27v196M4 125h194" stroke-dasharray="2 5"/>
+    </g>
+    <path d="M45 75L86 102L116 122L152 147M64 146L86 102L108 63
+             M66 176L87 159L108 168L127 179L107 185L87 174L108 168M87 174L66 176"
+          fill="none" stroke="{AMBER}" stroke-width="1.5"/>
+    <path d="M45 75h.1M86 102h.1M116 122h.1M152 147h.1M64 146h.1M108 63h.1
+             M87 159h.1M108 168h.1M127 179h.1M107 185h.1M87 174h.1"
+          stroke="{OK_BRIGHT}" stroke-linecap="round" stroke-width="5" filter="url(#glow)"/>
+    <g transform="translate(66 176)">
+      <circle r="4" fill="#fff6de"/>
+      <circle class="beacon" r="9" fill="none" stroke="{AMBER}"/>
+    </g>
+    <g font-size="13" fill="{OK_BRIGHT}">
+      <text x="118" y="83">cygnus</text><text x="120" y="199">lyra</text>
+      <text x="23" y="194">vega</text>
+    </g>
+    <text x="101" y="240" text-anchor="middle" font-size="12" letter-spacing="2" fill="{AMBER}">CLUSTER MAP</text>
+    </g>"""
 
 
 def homelab():
@@ -377,8 +456,14 @@ def homelab():
         "lyra (Talos + Omni, five self-healing nodes), vega (management). Plan: moving workloads onto lyra, "
         "restore drills, learning Rust."
     )
-    content = "\n".join([window(0.5, 0.5, W - 1, H - 1, "zsh - homelab"), '<g filter="url(#glow)">', *body, "</g>"])
-    return svg(W, H, label, content, LOOP, "", "".join(tl.clips))
+    content = "\n".join(
+        [window(0.5, 0.5, W - 1, H - 1, "zsh - homelab"), sky_chart(), '<g filter="url(#glow)">', *body, "</g>"]
+    )
+    css = """@media (prefers-reduced-motion: no-preference) {
+      .beacon { animation: beacon 3s ease-out infinite; }
+    }
+    @keyframes beacon { from { transform: scale(.6); } to { transform: scale(1.7); opacity: 0; } }"""
+    return svg(W, H, label, content, LOOP, css, "".join(tl.clips))
 
 
 # ---------------------------------------------------------------- footer status bar
@@ -404,10 +489,10 @@ def statusbar():
 
 
 BUILDERS = {
-    "crt-hero.svg": hero,
+    "astra-hero.svg": hero,
     "crt-projects.svg": projects_header,
     "crt-strata.svg": strata,
-    "crt-homelab.svg": homelab,
+    "astra-homelab.svg": homelab,
     "crt-statusbar.svg": statusbar,
 }
 
