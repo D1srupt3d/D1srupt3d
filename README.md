@@ -1,56 +1,41 @@
-<a href="https://d1srupt3d.dev"><img src="assets/crt-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. A terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
+<a href="https://d1srupt3d.dev"><img src="assets/radar.svg" width="100%" alt="D1srupt3d | Infrastructure Engineer at Commonwealth Fusion Systems. Visit my website."></a>
 
-Hey, I'm D1srupt3d 👋
+# Hey, I'm Liam 👋
 
-I build infrastructure the way good software is built: versioned, tested, and shipped through a pipeline that refuses anything unsigned. Mostly Go and Python, on Kubernetes, with OpenTofu and Ansible underneath.
+I write Go and Python, run Kubernetes, and use OpenTofu and Ansible to make sure I can build it all again.
 
-Off the clock I'm usually still at it, just at home: logging every plane my antenna can hear, keeping a Minecraft server or two alive, and watching a rack of blinking lights the way other people watch a fireplace.
+At home, I track planes with an antenna, run a small datacenter masquerading as a homelab, and occasionally remember that the Minecraft server was supposed to be the simple part.
 
-<sub><i>The Great Disk Druid, Server Sentinel, Professional Light Blinker Observer.</i></sub>
+[d1srupt3d.dev](https://d1srupt3d.dev) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/liamgamache)
 
-[d1srupt3d.dev](https://d1srupt3d.dev) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/liamgamache)
+## `01` Featured projects
 
-<img src="assets/crt-projects.svg" width="100%" alt="ls ~/projects: strata, skyledger, strata-dots, dotfiles-arch">
+### [Strata](https://github.com/D1srupt3d/strata) · Dotfiles in layers
 
-<table>
-<tr>
-<td width="50%" valign="top">
+I wanted my dotfiles repo to look like my home directory. Strata layers plain folders like `work/` over `base/` on macOS, Linux and Windows. If I've edited a file locally, it stops before overwriting it.
 
-#### [strata](https://github.com/D1srupt3d/strata)
+<a href="https://github.com/D1srupt3d/strata"><img src="assets/strata.svg" width="100%" alt="Strata refuses to overwrite a local edit. Running strata add .zshrc saves it to base, then strata apply and strata status confirm the files are in sync."></a>
 
-<a href="https://github.com/D1srupt3d/strata"><img src="assets/crt-strata.svg" width="100%" alt="strata refusing to overwrite a locally edited .zshrc, keeping the edit with strata add, then applying cleanly"></a>
+### [Skyledger](https://github.com/D1srupt3d/skyledger) · A flight log for my antenna
 
-Layered dotfiles manager for macOS, Linux and Windows.
+My ADS-B receiver can tell me what's overhead right now. I wanted to know what flew over while I was asleep. Skyledger turns the receiver's history and live feed into a searchable flight log in TimescaleDB, with Grafana dashboards for traffic, range and signal quality.
 
-I wanted my dotfiles repo to look like my home directory, not a template language. So strata stacks plain folders (`work/` on top of `base/`), remembers what it last wrote so it never overwrites your local edits, and is tested on all three operating systems with the race detector and govulncheck. Releases are SSH-signed, and the installer checks before anything lands.
+<a href="assets/crt-skyledger.png"><img src="assets/flights.svg" width="100%" alt="Illustrated flight tracks. Open the Skyledger Grafana dashboard screenshot with demo data."></a>
 
-<sub>Go · GoReleaser · Homebrew tap</sub>
+[View the seven-day dashboard](assets/crt-skyledger.png) · Demo data
 
-</td>
-<td width="50%" valign="top">
+## `02` Homelab
 
-#### [skyledger](https://github.com/D1srupt3d/skyledger)
+Three Kubernetes clusters for photos and a Minecraft server? Absolutely. The fun part is figuring out how to put everything back together when something breaks.
 
-<a href="https://github.com/D1srupt3d/skyledger"><img src="assets/crt-skyledger.png" width="100%" alt="skyledger's Grafana history dashboard: a flight log and a flights-per-hour heatmap for the last 7 days"></a>
+<img src="assets/clusters.svg" width="100%" alt="My three Kubernetes clusters: Cygnus runs apps on K3s, Lyra has five Talos nodes, and Vega runs Omni and Argo CD for management.">
 
-Long-term memory for an ADS-B aircraft receiver.
+I keep the build in one private repo. OpenTofu defines the infrastructure and backup tiers, Ansible configures the hosts, and Argo CD deploys from signed commits. Cilium blocks network traffic until I explicitly allow it for an app.
 
-My receiver hears every plane in range, then forgets most of it. skyledger decodes its binary history and live feed into TimescaleDB with exactly-once imports, and turns it into flights, range and signal health. CI runs integration tests against a real database with an 80% coverage gate and installs the Helm chart into a throwaway kind cluster.
+## `03` Currently exploring
 
-<sub>Go · TimescaleDB · Grafana · Helm · amd64 + arm64 · dashboard shows the built-in demo</sub>
+I'm moving workloads from Cygnus to Lyra, practicing restores, and learning Rust.
 
-</td>
-</tr>
-</table>
+If you've got a homelab, [tell me what you built](https://www.linkedin.com/in/liamgamache). Bonus points if it also started with one perfectly reasonable server.
 
-### Homelab
-
-A private, production-style platform: Proxmox and OPNsense underneath, three Kubernetes clusters on top, all of it in one repository. Is it overkill for my photos and a Minecraft server? Absolutely. It's also where I learn things properly, by running them for real.
-
-<img src="assets/crt-homelab.svg" width="100%" alt="Homelab rules: deploys only from a GPG-signed commit; secrets only in 1Password; default-deny network with per-app Cilium policies; backup tiers set in OpenTofu. Clusters: cygnus (K3s, apps), lyra (Talos + Omni, five self-healing nodes), vega (management). Plan: moving workloads onto lyra, restore drills, learning Rust.">
-
-<sub>Proxmox · OPNsense · TrueNAS · OpenTofu · Ansible · Packer · K3s · Talos · Omni · Argo CD · Cilium · External Secrets · CloudNativePG · Prometheus · Grafana · Loki</sub>
-
-If you made it this far, say hi. I'm always up for talking homelabs, Go, or why that one LED just turned amber.
-
-<a href="https://d1srupt3d.dev"><img src="assets/crt-statusbar.svg" width="100%" alt="tmux status bar: d1srupt3d. Say hi at d1srupt3d.dev"></a>
+<a href="https://d1srupt3d.dev"><img src="assets/status.svg" width="100%" alt="All systems nominal | d1srupt3d.dev"></a>
