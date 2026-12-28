@@ -1,4 +1,16 @@
-<a href="https://d1srupt3d.dev"><img src="assets/crt-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. A terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 760px)" srcset="assets/card-phone-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/card-still.svg">
+  <source media="(max-width: 760px)" srcset="assets/card-phone.svg">
+  <img src="assets/card.svg" width="100%" alt="Liam Gamache, D1srupt3d. Infrastructure Engineer at Commonwealth Fusion Systems. An amber terminal shows my stack, GitHub activity, Strata and Skyledger releases, and how I run Cygnus, Lyra and Vega. Full details and demos below.">
+</picture>
+
+[strata](https://github.com/D1srupt3d/strata) · [skyledger](https://github.com/D1srupt3d/skyledger) · [d1srupt3d.dev](https://d1srupt3d.dev) · [LinkedIn](https://linkedin.com/in/liamgamache)
+
+<details>
+<summary><strong>Open the boot log, project demos and homelab notes</strong></summary>
+
+<a href="https://d1srupt3d.dev"><img src="assets/astra-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. Beside an amber ringed planet, a terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
 
 Hey, I'm D1srupt3d 👋
 
@@ -7,8 +19,6 @@ I build infrastructure the way good software is built: versioned, tested, and sh
 Off the clock I'm usually still at it, just at home: logging every plane my antenna can hear, keeping a Minecraft server or two alive, and watching a rack of blinking lights the way other people watch a fireplace.
 
 <sub><i>The Great Disk Druid, Server Sentinel, Professional Light Blinker Observer.</i></sub>
-
-[d1srupt3d.dev](https://d1srupt3d.dev) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/liamgamache)
 
 <img src="assets/crt-projects.svg" width="100%" alt="ls ~/projects: strata, skyledger, strata-dots, dotfiles-arch">
 
@@ -47,10 +57,16 @@ My receiver hears every plane in range, then forgets most of it. skyledger decod
 
 A private, production-style platform: Proxmox and OPNsense underneath, three Kubernetes clusters on top, all of it in one repository. Is it overkill for my photos and a Minecraft server? Absolutely. It's also where I learn things properly, by running them for real.
 
-<img src="assets/crt-homelab.svg" width="100%" alt="Homelab rules: deploys only from a GPG-signed commit; secrets only in 1Password; default-deny network with per-app Cilium policies; backup tiers set in OpenTofu. Clusters: cygnus (K3s, apps), lyra (Talos + Omni, five self-healing nodes), vega (management). Plan: moving workloads onto lyra, restore drills, learning Rust.">
+I'm moving apps from **Cygnus** (K3s) to **Lyra** (five Talos nodes). **Vega** runs Omni and Argo CD separately, so I can rebuild an app cluster without taking its management tools down with it. In the night sky, Vega is the brightest star in Lyra. In my rack, it gets a cluster of its own.
+
+<img src="assets/astra-homelab.svg" width="100%" alt="A star chart of Cygnus, Lyra and Vega beside the homelab terminal. Deploys require a GPG-signed commit. Secrets come from 1Password. Cilium blocks traffic by default, and OpenTofu sets backup tiers. Next up: restore drills and learning Rust.">
 
 <sub>Proxmox · OPNsense · TrueNAS · OpenTofu · Ansible · Packer · K3s · Talos · Omni · Argo CD · Cilium · External Secrets · CloudNativePG · Prometheus · Grafana · Loki</sub>
 
 If you made it this far, say hi. I'm always up for talking homelabs, Go, or why that one LED just turned amber.
 
 <a href="https://d1srupt3d.dev"><img src="assets/crt-statusbar.svg" width="100%" alt="tmux status bar: d1srupt3d. Say hi at d1srupt3d.dev"></a>
+
+</details>
+
+<sub>[Card generator](scripts/card.py) · Activity and releases are a dated snapshot of public GitHub data.</sub>
