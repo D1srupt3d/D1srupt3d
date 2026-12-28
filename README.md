@@ -1,3 +1,15 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 760px)" srcset="assets/card-phone-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/card-still.svg">
+  <source media="(max-width: 760px)" srcset="assets/card-phone.svg">
+  <img src="assets/card.svg" width="100%" alt="Liam Gamache, D1srupt3d. Infrastructure Engineer at Commonwealth Fusion Systems. An amber terminal shows my stack, GitHub activity, Strata and Skyledger releases, and how I run Cygnus, Lyra and Vega. Full details and demos below.">
+</picture>
+
+[strata](https://github.com/D1srupt3d/strata) · [skyledger](https://github.com/D1srupt3d/skyledger) · [d1srupt3d.dev](https://d1srupt3d.dev) · [LinkedIn](https://linkedin.com/in/liamgamache)
+
+<details>
+<summary><strong>Open the boot log, project demos and homelab notes</strong></summary>
+
 <a href="https://d1srupt3d.dev"><img src="assets/astra-hero.svg" width="100%" alt="D1srupt3d: Infrastructure, written like software. Beside an amber ringed planet, a terminal boots the homelab: opnsense, step-ca, pocket-id, argocd and cilium services start OK."></a>
 
 Hey, I'm D1srupt3d 👋
@@ -7,8 +19,6 @@ I build infrastructure the way good software is built: versioned, tested, and sh
 Off the clock I'm usually still at it, just at home: logging every plane my antenna can hear, keeping a Minecraft server or two alive, and watching a rack of blinking lights the way other people watch a fireplace.
 
 <sub><i>The Great Disk Druid, Server Sentinel, Professional Light Blinker Observer.</i></sub>
-
-[d1srupt3d.dev](https://d1srupt3d.dev) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/liamgamache)
 
 <img src="assets/crt-projects.svg" width="100%" alt="ls ~/projects: strata, skyledger, strata-dots, dotfiles-arch">
 
@@ -56,3 +66,7 @@ I'm moving apps from **Cygnus** (K3s) to **Lyra** (five Talos nodes). **Vega** r
 If you made it this far, say hi. I'm always up for talking homelabs, Go, or why that one LED just turned amber.
 
 <a href="https://d1srupt3d.dev"><img src="assets/crt-statusbar.svg" width="100%" alt="tmux status bar: d1srupt3d. Say hi at d1srupt3d.dev"></a>
+
+</details>
+
+<sub>[Card generator](scripts/card.py) · Activity and releases are a dated snapshot of public GitHub data.</sub>

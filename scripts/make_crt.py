@@ -169,7 +169,7 @@ def starfield(w, h, count):
     return "\n".join(stars)
 
 
-def planet():
+def planet(x=534, y=110, scale=1):
     """Split the rings at the equator so the back arcs disappear behind the globe."""
     rings = []
     for sweep in (1, 0):
@@ -180,7 +180,8 @@ def planet():
                 for r, color, weight in [(79, HOT, 2), (85, OK_BRIGHT, 4), (91, AMBER, 1)]
             )
         )
-    return f"""<g transform="translate(534 110)">
+    zoom = f" scale({scale})" if scale != 1 else ""
+    return f"""<g transform="translate({x} {y}){zoom}">
     <defs>
       <radialGradient id="halo">
         <stop stop-color="{AMBER}" stop-opacity=".38"/><stop offset="1" stop-color="{HOT}" stop-opacity="0"/>
@@ -406,9 +407,10 @@ HOMELAB_BLOCKS = [
 ]
 
 
-def sky_chart():
+def sky_chart(x=776, y=58, scale=1):
     """Schematic of the Northern Cross and Lyra, with Vega at Lyra's tip."""
-    return f"""<g transform="translate(776 58)">
+    zoom = f" scale({scale})" if scale != 1 else ""
+    return f"""<g transform="translate({x} {y}){zoom}">
     <rect width="202" height="255" rx="9" fill="{BG}" stroke="{BORDER}"/>
     {starfield(202, 255, 125)}
     <g fill="none" stroke="{BORDER}">
