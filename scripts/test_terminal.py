@@ -47,5 +47,15 @@ def test_readme_variants_are_current_and_accessible(tmp_path, monkeypatch):
         assert root.get("role") == "img" and root.get("aria-label")
         assert root.find(".//{*}script") is None
         assert ("@keyframes" in root.findtext("{*}style")) == ("still" not in path.name)
+        width, height = map(int, root.get("viewBox").split()[2:])
+        bar = root.find("./{*}g[last()]")
+        assert bar.get("transform") == f"translate(0 {height - 34})"
+        assert "d1srupt3d.dev" in "".join(bar.itertext())
+        for label in bar.findall("{*}text"):
+            end = (
+                int(label.get("x"))
+                + len(label.text) * int(label.get("font-size")) * 0.61
+            )
+            assert end <= width
         text = "".join(root.itertext())
         assert all(name in text for name in ("cygnus", "lyra", "vega", "skyledger"))
